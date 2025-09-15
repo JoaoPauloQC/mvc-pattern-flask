@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="wrapper">
+    <div class="home">
+        <div class="users">
+
+        {% for user in users %}
+
+        <div class="userCard">
+        <div class="userCard--left">
+            {% if user['img'] != 'none' %}
+            <img src="{{ user['img'] }}" alt="">
+            
+            {% else %}
+            <img src="/static/assets/nopicture.jpeg" alt="">
+            {% endif %}
+        </div>
+        <div class="userCard--right">
+            <p class="userCard--name">{{ user['name'] }}</p>
+        <p class="userCard--email">{{ user['email'] }}</p>
+        </div>
+
+        </div>
+
+        {% endfor %}
+
+
+
+        </div></div>
+        <div class="form--area">
+        <form action="" method="post" id="add">
+            <input type="text" name="name" id="">
+            <input type="email" name="email">
+            <button> CREATE </button>
+        </form>
+        </div>
+        <div class="form--area--delete">
+            <form action="" class="" method="post" id="add">
+                <input type="email" name="delete" id="">
+                
+                <button> DELETE </button>
+            </form>
+            </div>
+    </div>
+</div>
+{% endblock %}
